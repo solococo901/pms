@@ -15,6 +15,171 @@ model Hotel {
   description String?
   image       String?
 
+  roomTypes   RoomType[]
+  rooms       Room[]
+  bookings    Booking[]
+  roomTypeRates RoomTypeRate[]
+
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+}
+
+model RoomType {
+  id          String   @id @default(cuid())
+  hotelId     String
+
+  name        String
+  slug        String
+  description String?
+  basePrice   Int?
+  areaSqm     Int?
+  maxGuests   Int      @default(2)
+  bedType     String?
+  image       String?
+
+  hotel       Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  rooms       Room[]
+  rates RoomTypeRate[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([hotelId, slug])
+}
+
+model RoomTypeRate {
+  id          String   @id @default(cuid())
+  hotelId     String
+  roomTypeId  String
+
+  date        DateTime
+  price       Int
+  note        String?
+
+  hotel       Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  roomType    RoomType @relation(fields: [roomTypeId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([roomTypeId, date])
+}
+
+model Room {
+  id          String     @id @default(cuid())
+  hotelId     String
+  roomTypeId  String
+
+  roomNumber  String
+  floor       String?
+  status      RoomStatus @default(ACTIVE)
+
+  housekeepingStatus HousekeepingStatus @default(READY)
+
+  note        String?
+
+  hotel       Hotel      @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  roomType    RoomType   @relation(fields: [roomTypeId], references: [id], onDelete: Cascade)
+
+  bookingRooms BookingRoom[]
+
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@unique([hotelId, roomNumber])
+}
+
+model Booking {
+  id          String        @id @default(cuid())
+  hotelId     String
+
+  bookingCode String       @unique
+  guestName   String
+  guestPhone  String?
+  guestEmail  String?
+
+  checkIn     DateTime
+  checkOut    DateTime
+
+  status      BookingStatus @default(CONFIRMED)
+  source      BookingSource @default(DIRECT)
+
+  note        String?
+
+  hotel       Hotel         @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  bookingRooms BookingRoom[]
+
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model BookingRoom {
+  id          String   @id @default(cuid())
+  bookingId   String
+  roomId      String
+
+  totalAmount  Int?
+  nights       Int?
+
+  nightlyRates BookingRoomNightlyRate[]
+
+  pricePerNight Int?
+
+  booking    Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  room       Room    @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([bookingId, roomId])
+}
+
+model BookingRoomNightlyRate {
+  id            String        @id @default(cuid())
+  bookingRoomId String
+
+  date          DateTime
+  price         Int
+  source        PricingSource @default(BASE_PRICE)
+
+  bookingRoom   BookingRoom   @relation(fields: [bookingRoomId], references: [id], onDelete: Cascade)
+
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@unique([bookingRoomId, date])
+}
+
+enum PricingSource {
+  BASE_PRICE
+  RATE_PLAN
+  MANUAL
+}
+
+enum RoomStatus {
+  ACTIVE
+  MAINTENANCE
+  OUT_OF_SERVICE
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CHECKED_IN
+  CHECKED_OUT
+  CANCELLED
+  NO_SHOW
+}
+
+enum BookingSource {
+  DIRECT
+  WEBSITE
+  PHONE
+  WALK_IN
+}
+enum HousekeepingStatus {
+  READY
+  CLEAN
+  DIRTY
+  INSPECTING
 }

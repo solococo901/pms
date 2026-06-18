@@ -9,7 +9,51 @@
 * 🟢 You can import this file directly.
 */
 
+export const PricingSource = {
+  BASE_PRICE: 'BASE_PRICE',
+  RATE_PLAN: 'RATE_PLAN',
+  MANUAL: 'MANUAL'
+} as const
+
+export type PricingSource = (typeof PricingSource)[keyof typeof PricingSource]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const RoomStatus = {
+  ACTIVE: 'ACTIVE',
+  MAINTENANCE: 'MAINTENANCE',
+  OUT_OF_SERVICE: 'OUT_OF_SERVICE'
+} as const
+
+export type RoomStatus = (typeof RoomStatus)[keyof typeof RoomStatus]
+
+
+export const BookingStatus = {
+  PENDING: 'PENDING',
+  CONFIRMED: 'CONFIRMED',
+  CHECKED_IN: 'CHECKED_IN',
+  CHECKED_OUT: 'CHECKED_OUT',
+  CANCELLED: 'CANCELLED',
+  NO_SHOW: 'NO_SHOW'
+} as const
+
+export type BookingStatus = (typeof BookingStatus)[keyof typeof BookingStatus]
+
+
+export const BookingSource = {
+  DIRECT: 'DIRECT',
+  WEBSITE: 'WEBSITE',
+  PHONE: 'PHONE',
+  WALK_IN: 'WALK_IN'
+} as const
+
+export type BookingSource = (typeof BookingSource)[keyof typeof BookingSource]
+
+
+export const HousekeepingStatus = {
+  READY: 'READY',
+  CLEAN: 'CLEAN',
+  DIRTY: 'DIRTY',
+  INSPECTING: 'INSPECTING'
+} as const
+
+export type HousekeepingStatus = (typeof HousekeepingStatus)[keyof typeof HousekeepingStatus]

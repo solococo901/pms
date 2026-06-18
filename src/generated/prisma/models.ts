@@ -9,4 +9,10 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/Hotel'
+export type * from './models/RoomType'
+export type * from './models/RoomTypeRate'
+export type * from './models/Room'
+export type * from './models/Booking'
+export type * from './models/BookingRoom'
+export type * from './models/BookingRoomNightlyRate'
 export type * from './commonInputTypes'

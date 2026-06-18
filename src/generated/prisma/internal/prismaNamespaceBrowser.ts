@@ -51,7 +51,13 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  Hotel: 'Hotel'
+  Hotel: 'Hotel',
+  RoomType: 'RoomType',
+  RoomTypeRate: 'RoomTypeRate',
+  Room: 'Room',
+  Booking: 'Booking',
+  BookingRoom: 'BookingRoom',
+  BookingRoomNightlyRate: 'BookingRoomNightlyRate'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -82,6 +88,100 @@ export const HotelScalarFieldEnum = {
 } as const
 
 export type HotelScalarFieldEnum = (typeof HotelScalarFieldEnum)[keyof typeof HotelScalarFieldEnum]
+
+
+export const RoomTypeScalarFieldEnum = {
+  id: 'id',
+  hotelId: 'hotelId',
+  name: 'name',
+  slug: 'slug',
+  description: 'description',
+  basePrice: 'basePrice',
+  areaSqm: 'areaSqm',
+  maxGuests: 'maxGuests',
+  bedType: 'bedType',
+  image: 'image',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RoomTypeScalarFieldEnum = (typeof RoomTypeScalarFieldEnum)[keyof typeof RoomTypeScalarFieldEnum]
+
+
+export const RoomTypeRateScalarFieldEnum = {
+  id: 'id',
+  hotelId: 'hotelId',
+  roomTypeId: 'roomTypeId',
+  date: 'date',
+  price: 'price',
+  note: 'note',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RoomTypeRateScalarFieldEnum = (typeof RoomTypeRateScalarFieldEnum)[keyof typeof RoomTypeRateScalarFieldEnum]
+
+
+export const RoomScalarFieldEnum = {
+  id: 'id',
+  hotelId: 'hotelId',
+  roomTypeId: 'roomTypeId',
+  roomNumber: 'roomNumber',
+  floor: 'floor',
+  status: 'status',
+  housekeepingStatus: 'housekeepingStatus',
+  note: 'note',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RoomScalarFieldEnum = (typeof RoomScalarFieldEnum)[keyof typeof RoomScalarFieldEnum]
+
+
+export const BookingScalarFieldEnum = {
+  id: 'id',
+  hotelId: 'hotelId',
+  bookingCode: 'bookingCode',
+  guestName: 'guestName',
+  guestPhone: 'guestPhone',
+  guestEmail: 'guestEmail',
+  checkIn: 'checkIn',
+  checkOut: 'checkOut',
+  status: 'status',
+  source: 'source',
+  note: 'note',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BookingScalarFieldEnum = (typeof BookingScalarFieldEnum)[keyof typeof BookingScalarFieldEnum]
+
+
+export const BookingRoomScalarFieldEnum = {
+  id: 'id',
+  bookingId: 'bookingId',
+  roomId: 'roomId',
+  totalAmount: 'totalAmount',
+  nights: 'nights',
+  pricePerNight: 'pricePerNight',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BookingRoomScalarFieldEnum = (typeof BookingRoomScalarFieldEnum)[keyof typeof BookingRoomScalarFieldEnum]
+
+
+export const BookingRoomNightlyRateScalarFieldEnum = {
+  id: 'id',
+  bookingRoomId: 'bookingRoomId',
+  date: 'date',
+  price: 'price',
+  source: 'source',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BookingRoomNightlyRateScalarFieldEnum = (typeof BookingRoomNightlyRateScalarFieldEnum)[keyof typeof BookingRoomNightlyRateScalarFieldEnum]
 
 
 export const SortOrder = {

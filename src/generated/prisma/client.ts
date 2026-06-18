@@ -46,3 +46,33 @@ export { Prisma }
  * 
  */
 export type Hotel = Prisma.HotelModel
+/**
+ * Model RoomType
+ * 
+ */
+export type RoomType = Prisma.RoomTypeModel
+/**
+ * Model RoomTypeRate
+ * 
+ */
+export type RoomTypeRate = Prisma.RoomTypeRateModel
+/**
+ * Model Room
+ * 
+ */
+export type Room = Prisma.RoomModel
+/**
+ * Model Booking
+ * 
+ */
+export type Booking = Prisma.BookingModel
+/**
+ * Model BookingRoom
+ * 
+ */
+export type BookingRoom = Prisma.BookingRoomModel
+/**
+ * Model BookingRoomNightlyRate
+ * 
+ */
+export type BookingRoomNightlyRate = Prisma.BookingRoomNightlyRateModel

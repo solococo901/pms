@@ -1,4 +1,7 @@
+"use client"
+
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import {
   LayoutDashboard,
   Building2,
@@ -6,12 +9,13 @@ import {
   CalendarDays,
   ClipboardList,
   Settings,
+  DoorOpen,
 } from "lucide-react"
 
 const menuItems = [
   {
     title: "Dashboard",
-    href: "/pms/dashboard",
+    href: "/pms",
     icon: LayoutDashboard,
   },
   {
@@ -27,16 +31,21 @@ const menuItems = [
   {
     title: "Phòng thật",
     href: "/pms/rooms",
-    icon: BedDouble,
+    icon: DoorOpen,
   },
   {
     title: "Tồn phòng",
-    href: "/pms/inventory",
+    href: "/pms/availability",
+    icon: CalendarDays,
+  },
+  {
+    title: "Lịch phòng",
+    href: "/pms/calendar",
     icon: CalendarDays,
   },
   {
     title: "Booking",
-    href: "/pms/reservations",
+    href: "/pms/bookings",
     icon: ClipboardList,
   },
   {
@@ -47,6 +56,8 @@ const menuItems = [
 ]
 
 export function PmsSidebar() {
+  const pathname = usePathname()
+
   return (
     <aside className="hidden min-h-screen w-64 border-r bg-white lg:block">
       <div className="border-b p-6">
@@ -62,11 +73,21 @@ export function PmsSidebar() {
         {menuItems.map((item) => {
           const Icon = item.icon
 
+          const isActive =
+            item.href === "/pms"
+              ? pathname === "/pms"
+              : pathname.startsWith(item.href)
+
           return (
             <Link
               key={item.href}
               href={item.href}
-              className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-950"
+              className={[
+                "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition",
+                isActive
+                  ? "bg-slate-950 text-white"
+                  : "text-slate-700 hover:bg-slate-100 hover:text-slate-950",
+              ].join(" ")}
             >
               <Icon className="h-4 w-4" />
               {item.title}

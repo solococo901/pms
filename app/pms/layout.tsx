@@ -1,5 +1,4 @@
 import { PmsSidebar } from "@/components/pms/pms-sidebar"
-import { PmsHeader } from "@/components/pms/pms-header"
 
 export default function PmsLayout({
   children,
@@ -7,17 +6,20 @@ export default function PmsLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="min-h-screen bg-slate-50">
-      <div className="flex">
-        <PmsSidebar />
+    <div className="flex min-h-screen bg-slate-50">
+      <PmsSidebar />
 
-        <div className="flex min-h-screen flex-1 flex-col">
-          <PmsHeader />
-
-          <main className="flex-1 p-6">
-            {children}
-          </main>
+      <div className="flex-1">
+        <div className="border-b bg-white px-4 py-3 lg:hidden">
+          <p className="text-sm font-semibold text-slate-900">
+            CityHouse PMS
+          </p>
+          <p className="text-xs text-slate-500">
+            Internal Demo
+          </p>
         </div>
+
+        {children}
       </div>
     </div>
   )

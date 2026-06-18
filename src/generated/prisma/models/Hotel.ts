@@ -206,6 +206,10 @@ export type HotelWhereInput = {
   image?: Prisma.StringNullableFilter<"Hotel"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Hotel"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Hotel"> | Date | string
+  roomTypes?: Prisma.RoomTypeListRelationFilter
+  rooms?: Prisma.RoomListRelationFilter
+  bookings?: Prisma.BookingListRelationFilter
+  roomTypeRates?: Prisma.RoomTypeRateListRelationFilter
 }
 
 export type HotelOrderByWithRelationInput = {
@@ -217,6 +221,10 @@ export type HotelOrderByWithRelationInput = {
   image?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  roomTypes?: Prisma.RoomTypeOrderByRelationAggregateInput
+  rooms?: Prisma.RoomOrderByRelationAggregateInput
+  bookings?: Prisma.BookingOrderByRelationAggregateInput
+  roomTypeRates?: Prisma.RoomTypeRateOrderByRelationAggregateInput
 }
 
 export type HotelWhereUniqueInput = Prisma.AtLeast<{
@@ -231,6 +239,10 @@ export type HotelWhereUniqueInput = Prisma.AtLeast<{
   image?: Prisma.StringNullableFilter<"Hotel"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Hotel"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Hotel"> | Date | string
+  roomTypes?: Prisma.RoomTypeListRelationFilter
+  rooms?: Prisma.RoomListRelationFilter
+  bookings?: Prisma.BookingListRelationFilter
+  roomTypeRates?: Prisma.RoomTypeRateListRelationFilter
 }, "id" | "slug">
 
 export type HotelOrderByWithAggregationInput = {
@@ -270,6 +282,10 @@ export type HotelCreateInput = {
   image?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  roomTypes?: Prisma.RoomTypeCreateNestedManyWithoutHotelInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutHotelInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutHotelInput
+  roomTypeRates?: Prisma.RoomTypeRateCreateNestedManyWithoutHotelInput
 }
 
 export type HotelUncheckedCreateInput = {
@@ -281,6 +297,10 @@ export type HotelUncheckedCreateInput = {
   image?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  roomTypes?: Prisma.RoomTypeUncheckedCreateNestedManyWithoutHotelInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutHotelInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutHotelInput
+  roomTypeRates?: Prisma.RoomTypeRateUncheckedCreateNestedManyWithoutHotelInput
 }
 
 export type HotelUpdateInput = {
@@ -292,6 +312,10 @@ export type HotelUpdateInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roomTypes?: Prisma.RoomTypeUpdateManyWithoutHotelNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutHotelNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutHotelNestedInput
+  roomTypeRates?: Prisma.RoomTypeRateUpdateManyWithoutHotelNestedInput
 }
 
 export type HotelUncheckedUpdateInput = {
@@ -303,6 +327,10 @@ export type HotelUncheckedUpdateInput = {
   image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roomTypes?: Prisma.RoomTypeUncheckedUpdateManyWithoutHotelNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutHotelNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutHotelNestedInput
+  roomTypeRates?: Prisma.RoomTypeRateUncheckedUpdateManyWithoutHotelNestedInput
 }
 
 export type HotelCreateManyInput = {
@@ -371,6 +399,11 @@ export type HotelMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type HotelScalarRelationFilter = {
+  is?: Prisma.HotelWhereInput
+  isNot?: Prisma.HotelWhereInput
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -383,6 +416,406 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
+export type HotelCreateNestedOneWithoutRoomTypesInput = {
+  create?: Prisma.XOR<Prisma.HotelCreateWithoutRoomTypesInput, Prisma.HotelUncheckedCreateWithoutRoomTypesInput>
+  connectOrCreate?: Prisma.HotelCreateOrConnectWithoutRoomTypesInput
+  connect?: Prisma.HotelWhereUniqueInput
+}
+
+export type HotelUpdateOneRequiredWithoutRoomTypesNestedInput = {
+  create?: Prisma.XOR<Prisma.HotelCreateWithoutRoomTypesInput, Prisma.HotelUncheckedCreateWithoutRoomTypesInput>
+  connectOrCreate?: Prisma.HotelCreateOrConnectWithoutRoomTypesInput
+  upsert?: Prisma.HotelUpsertWithoutRoomTypesInput
+  connect?: Prisma.HotelWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.HotelUpdateToOneWithWhereWithoutRoomTypesInput, Prisma.HotelUpdateWithoutRoomTypesInput>, Prisma.HotelUncheckedUpdateWithoutRoomTypesInput>
+}
+
+export type HotelCreateNestedOneWithoutRoomTypeRatesInput = {
+  create?: Prisma.XOR<Prisma.HotelCreateWithoutRoomTypeRatesInput, Prisma.HotelUncheckedCreateWithoutRoomTypeRatesInput>
+  connectOrCreate?: Prisma.HotelCreateOrConnectWithoutRoomTypeRatesInput
+  connect?: Prisma.HotelWhereUniqueInput
+}
+
+export type HotelUpdateOneRequiredWithoutRoomTypeRatesNestedInput = {
+  create?: Prisma.XOR<Prisma.HotelCreateWithoutRoomTypeRatesInput, Prisma.HotelUncheckedCreateWithoutRoomTypeRatesInput>
+  connectOrCreate?: Prisma.HotelCreateOrConnectWithoutRoomTypeRatesInput
+  upsert?: Prisma.HotelUpsertWithoutRoomTypeRatesInput
+  connect?: Prisma.HotelWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.HotelUpdateToOneWithWhereWithoutRoomTypeRatesInput, Prisma.HotelUpdateWithoutRoomTypeRatesInput>, Prisma.HotelUncheckedUpdateWithoutRoomTypeRatesInput>
+}
+
+export type HotelCreateNestedOneWithoutRoomsInput = {
+  create?: Prisma.XOR<Prisma.HotelCreateWithoutRoomsInput, Prisma.HotelUncheckedCreateWithoutRoomsInput>
+  connectOrCreate?: Prisma.HotelCreateOrConnectWithoutRoomsInput
+  connect?: Prisma.HotelWhereUniqueInput
+}
+
+export type HotelUpdateOneRequiredWithoutRoomsNestedInput = {
+  create?: Prisma.XOR<Prisma.HotelCreateWithoutRoomsInput, Prisma.HotelUncheckedCreateWithoutRoomsInput>
+  connectOrCreate?: Prisma.HotelCreateOrConnectWithoutRoomsInput
+  upsert?: Prisma.HotelUpsertWithoutRoomsInput
+  connect?: Prisma.HotelWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.HotelUpdateToOneWithWhereWithoutRoomsInput, Prisma.HotelUpdateWithoutRoomsInput>, Prisma.HotelUncheckedUpdateWithoutRoomsInput>
+}
+
+export type HotelCreateNestedOneWithoutBookingsInput = {
+  create?: Prisma.XOR<Prisma.HotelCreateWithoutBookingsInput, Prisma.HotelUncheckedCreateWithoutBookingsInput>
+  connectOrCreate?: Prisma.HotelCreateOrConnectWithoutBookingsInput
+  connect?: Prisma.HotelWhereUniqueInput
+}
+
+export type HotelUpdateOneRequiredWithoutBookingsNestedInput = {
+  create?: Prisma.XOR<Prisma.HotelCreateWithoutBookingsInput, Prisma.HotelUncheckedCreateWithoutBookingsInput>
+  connectOrCreate?: Prisma.HotelCreateOrConnectWithoutBookingsInput
+  upsert?: Prisma.HotelUpsertWithoutBookingsInput
+  connect?: Prisma.HotelWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.HotelUpdateToOneWithWhereWithoutBookingsInput, Prisma.HotelUpdateWithoutBookingsInput>, Prisma.HotelUncheckedUpdateWithoutBookingsInput>
+}
+
+export type HotelCreateWithoutRoomTypesInput = {
+  id?: string
+  name: string
+  slug: string
+  address?: string | null
+  description?: string | null
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  rooms?: Prisma.RoomCreateNestedManyWithoutHotelInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutHotelInput
+  roomTypeRates?: Prisma.RoomTypeRateCreateNestedManyWithoutHotelInput
+}
+
+export type HotelUncheckedCreateWithoutRoomTypesInput = {
+  id?: string
+  name: string
+  slug: string
+  address?: string | null
+  description?: string | null
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutHotelInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutHotelInput
+  roomTypeRates?: Prisma.RoomTypeRateUncheckedCreateNestedManyWithoutHotelInput
+}
+
+export type HotelCreateOrConnectWithoutRoomTypesInput = {
+  where: Prisma.HotelWhereUniqueInput
+  create: Prisma.XOR<Prisma.HotelCreateWithoutRoomTypesInput, Prisma.HotelUncheckedCreateWithoutRoomTypesInput>
+}
+
+export type HotelUpsertWithoutRoomTypesInput = {
+  update: Prisma.XOR<Prisma.HotelUpdateWithoutRoomTypesInput, Prisma.HotelUncheckedUpdateWithoutRoomTypesInput>
+  create: Prisma.XOR<Prisma.HotelCreateWithoutRoomTypesInput, Prisma.HotelUncheckedCreateWithoutRoomTypesInput>
+  where?: Prisma.HotelWhereInput
+}
+
+export type HotelUpdateToOneWithWhereWithoutRoomTypesInput = {
+  where?: Prisma.HotelWhereInput
+  data: Prisma.XOR<Prisma.HotelUpdateWithoutRoomTypesInput, Prisma.HotelUncheckedUpdateWithoutRoomTypesInput>
+}
+
+export type HotelUpdateWithoutRoomTypesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  rooms?: Prisma.RoomUpdateManyWithoutHotelNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutHotelNestedInput
+  roomTypeRates?: Prisma.RoomTypeRateUpdateManyWithoutHotelNestedInput
+}
+
+export type HotelUncheckedUpdateWithoutRoomTypesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutHotelNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutHotelNestedInput
+  roomTypeRates?: Prisma.RoomTypeRateUncheckedUpdateManyWithoutHotelNestedInput
+}
+
+export type HotelCreateWithoutRoomTypeRatesInput = {
+  id?: string
+  name: string
+  slug: string
+  address?: string | null
+  description?: string | null
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roomTypes?: Prisma.RoomTypeCreateNestedManyWithoutHotelInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutHotelInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutHotelInput
+}
+
+export type HotelUncheckedCreateWithoutRoomTypeRatesInput = {
+  id?: string
+  name: string
+  slug: string
+  address?: string | null
+  description?: string | null
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roomTypes?: Prisma.RoomTypeUncheckedCreateNestedManyWithoutHotelInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutHotelInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutHotelInput
+}
+
+export type HotelCreateOrConnectWithoutRoomTypeRatesInput = {
+  where: Prisma.HotelWhereUniqueInput
+  create: Prisma.XOR<Prisma.HotelCreateWithoutRoomTypeRatesInput, Prisma.HotelUncheckedCreateWithoutRoomTypeRatesInput>
+}
+
+export type HotelUpsertWithoutRoomTypeRatesInput = {
+  update: Prisma.XOR<Prisma.HotelUpdateWithoutRoomTypeRatesInput, Prisma.HotelUncheckedUpdateWithoutRoomTypeRatesInput>
+  create: Prisma.XOR<Prisma.HotelCreateWithoutRoomTypeRatesInput, Prisma.HotelUncheckedCreateWithoutRoomTypeRatesInput>
+  where?: Prisma.HotelWhereInput
+}
+
+export type HotelUpdateToOneWithWhereWithoutRoomTypeRatesInput = {
+  where?: Prisma.HotelWhereInput
+  data: Prisma.XOR<Prisma.HotelUpdateWithoutRoomTypeRatesInput, Prisma.HotelUncheckedUpdateWithoutRoomTypeRatesInput>
+}
+
+export type HotelUpdateWithoutRoomTypeRatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roomTypes?: Prisma.RoomTypeUpdateManyWithoutHotelNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutHotelNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutHotelNestedInput
+}
+
+export type HotelUncheckedUpdateWithoutRoomTypeRatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roomTypes?: Prisma.RoomTypeUncheckedUpdateManyWithoutHotelNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutHotelNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutHotelNestedInput
+}
+
+export type HotelCreateWithoutRoomsInput = {
+  id?: string
+  name: string
+  slug: string
+  address?: string | null
+  description?: string | null
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roomTypes?: Prisma.RoomTypeCreateNestedManyWithoutHotelInput
+  bookings?: Prisma.BookingCreateNestedManyWithoutHotelInput
+  roomTypeRates?: Prisma.RoomTypeRateCreateNestedManyWithoutHotelInput
+}
+
+export type HotelUncheckedCreateWithoutRoomsInput = {
+  id?: string
+  name: string
+  slug: string
+  address?: string | null
+  description?: string | null
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roomTypes?: Prisma.RoomTypeUncheckedCreateNestedManyWithoutHotelInput
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutHotelInput
+  roomTypeRates?: Prisma.RoomTypeRateUncheckedCreateNestedManyWithoutHotelInput
+}
+
+export type HotelCreateOrConnectWithoutRoomsInput = {
+  where: Prisma.HotelWhereUniqueInput
+  create: Prisma.XOR<Prisma.HotelCreateWithoutRoomsInput, Prisma.HotelUncheckedCreateWithoutRoomsInput>
+}
+
+export type HotelUpsertWithoutRoomsInput = {
+  update: Prisma.XOR<Prisma.HotelUpdateWithoutRoomsInput, Prisma.HotelUncheckedUpdateWithoutRoomsInput>
+  create: Prisma.XOR<Prisma.HotelCreateWithoutRoomsInput, Prisma.HotelUncheckedCreateWithoutRoomsInput>
+  where?: Prisma.HotelWhereInput
+}
+
+export type HotelUpdateToOneWithWhereWithoutRoomsInput = {
+  where?: Prisma.HotelWhereInput
+  data: Prisma.XOR<Prisma.HotelUpdateWithoutRoomsInput, Prisma.HotelUncheckedUpdateWithoutRoomsInput>
+}
+
+export type HotelUpdateWithoutRoomsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roomTypes?: Prisma.RoomTypeUpdateManyWithoutHotelNestedInput
+  bookings?: Prisma.BookingUpdateManyWithoutHotelNestedInput
+  roomTypeRates?: Prisma.RoomTypeRateUpdateManyWithoutHotelNestedInput
+}
+
+export type HotelUncheckedUpdateWithoutRoomsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roomTypes?: Prisma.RoomTypeUncheckedUpdateManyWithoutHotelNestedInput
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutHotelNestedInput
+  roomTypeRates?: Prisma.RoomTypeRateUncheckedUpdateManyWithoutHotelNestedInput
+}
+
+export type HotelCreateWithoutBookingsInput = {
+  id?: string
+  name: string
+  slug: string
+  address?: string | null
+  description?: string | null
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roomTypes?: Prisma.RoomTypeCreateNestedManyWithoutHotelInput
+  rooms?: Prisma.RoomCreateNestedManyWithoutHotelInput
+  roomTypeRates?: Prisma.RoomTypeRateCreateNestedManyWithoutHotelInput
+}
+
+export type HotelUncheckedCreateWithoutBookingsInput = {
+  id?: string
+  name: string
+  slug: string
+  address?: string | null
+  description?: string | null
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  roomTypes?: Prisma.RoomTypeUncheckedCreateNestedManyWithoutHotelInput
+  rooms?: Prisma.RoomUncheckedCreateNestedManyWithoutHotelInput
+  roomTypeRates?: Prisma.RoomTypeRateUncheckedCreateNestedManyWithoutHotelInput
+}
+
+export type HotelCreateOrConnectWithoutBookingsInput = {
+  where: Prisma.HotelWhereUniqueInput
+  create: Prisma.XOR<Prisma.HotelCreateWithoutBookingsInput, Prisma.HotelUncheckedCreateWithoutBookingsInput>
+}
+
+export type HotelUpsertWithoutBookingsInput = {
+  update: Prisma.XOR<Prisma.HotelUpdateWithoutBookingsInput, Prisma.HotelUncheckedUpdateWithoutBookingsInput>
+  create: Prisma.XOR<Prisma.HotelCreateWithoutBookingsInput, Prisma.HotelUncheckedCreateWithoutBookingsInput>
+  where?: Prisma.HotelWhereInput
+}
+
+export type HotelUpdateToOneWithWhereWithoutBookingsInput = {
+  where?: Prisma.HotelWhereInput
+  data: Prisma.XOR<Prisma.HotelUpdateWithoutBookingsInput, Prisma.HotelUncheckedUpdateWithoutBookingsInput>
+}
+
+export type HotelUpdateWithoutBookingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roomTypes?: Prisma.RoomTypeUpdateManyWithoutHotelNestedInput
+  rooms?: Prisma.RoomUpdateManyWithoutHotelNestedInput
+  roomTypeRates?: Prisma.RoomTypeRateUpdateManyWithoutHotelNestedInput
+}
+
+export type HotelUncheckedUpdateWithoutBookingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  roomTypes?: Prisma.RoomTypeUncheckedUpdateManyWithoutHotelNestedInput
+  rooms?: Prisma.RoomUncheckedUpdateManyWithoutHotelNestedInput
+  roomTypeRates?: Prisma.RoomTypeRateUncheckedUpdateManyWithoutHotelNestedInput
+}
+
+
+/**
+ * Count Type HotelCountOutputType
+ */
+
+export type HotelCountOutputType = {
+  roomTypes: number
+  rooms: number
+  bookings: number
+  roomTypeRates: number
+}
+
+export type HotelCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  roomTypes?: boolean | HotelCountOutputTypeCountRoomTypesArgs
+  rooms?: boolean | HotelCountOutputTypeCountRoomsArgs
+  bookings?: boolean | HotelCountOutputTypeCountBookingsArgs
+  roomTypeRates?: boolean | HotelCountOutputTypeCountRoomTypeRatesArgs
+}
+
+/**
+ * HotelCountOutputType without action
+ */
+export type HotelCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the HotelCountOutputType
+   */
+  select?: Prisma.HotelCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * HotelCountOutputType without action
+ */
+export type HotelCountOutputTypeCountRoomTypesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RoomTypeWhereInput
+}
+
+/**
+ * HotelCountOutputType without action
+ */
+export type HotelCountOutputTypeCountRoomsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RoomWhereInput
+}
+
+/**
+ * HotelCountOutputType without action
+ */
+export type HotelCountOutputTypeCountBookingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BookingWhereInput
+}
+
+/**
+ * HotelCountOutputType without action
+ */
+export type HotelCountOutputTypeCountRoomTypeRatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RoomTypeRateWhereInput
+}
 
 
 export type HotelSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -394,6 +827,11 @@ export type HotelSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   image?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  roomTypes?: boolean | Prisma.Hotel$roomTypesArgs<ExtArgs>
+  rooms?: boolean | Prisma.Hotel$roomsArgs<ExtArgs>
+  bookings?: boolean | Prisma.Hotel$bookingsArgs<ExtArgs>
+  roomTypeRates?: boolean | Prisma.Hotel$roomTypeRatesArgs<ExtArgs>
+  _count?: boolean | Prisma.HotelCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["hotel"]>
 
 export type HotelSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -430,10 +868,24 @@ export type HotelSelectScalar = {
 }
 
 export type HotelOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "address" | "description" | "image" | "createdAt" | "updatedAt", ExtArgs["result"]["hotel"]>
+export type HotelInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  roomTypes?: boolean | Prisma.Hotel$roomTypesArgs<ExtArgs>
+  rooms?: boolean | Prisma.Hotel$roomsArgs<ExtArgs>
+  bookings?: boolean | Prisma.Hotel$bookingsArgs<ExtArgs>
+  roomTypeRates?: boolean | Prisma.Hotel$roomTypeRatesArgs<ExtArgs>
+  _count?: boolean | Prisma.HotelCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type HotelIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type HotelIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $HotelPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Hotel"
-  objects: {}
+  objects: {
+    roomTypes: Prisma.$RoomTypePayload<ExtArgs>[]
+    rooms: Prisma.$RoomPayload<ExtArgs>[]
+    bookings: Prisma.$BookingPayload<ExtArgs>[]
+    roomTypeRates: Prisma.$RoomTypeRatePayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
@@ -837,6 +1289,10 @@ readonly fields: HotelFieldRefs;
  */
 export interface Prisma__HotelClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  roomTypes<T extends Prisma.Hotel$roomTypesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Hotel$roomTypesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RoomTypePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  rooms<T extends Prisma.Hotel$roomsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Hotel$roomsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RoomPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bookings<T extends Prisma.Hotel$bookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Hotel$bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  roomTypeRates<T extends Prisma.Hotel$roomTypeRatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Hotel$roomTypeRatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RoomTypeRatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -891,6 +1347,10 @@ export type HotelFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   omit?: Prisma.HotelOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HotelInclude<ExtArgs> | null
+  /**
    * Filter, which Hotel to fetch.
    */
   where: Prisma.HotelWhereUniqueInput
@@ -909,6 +1369,10 @@ export type HotelFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.
    */
   omit?: Prisma.HotelOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HotelInclude<ExtArgs> | null
+  /**
    * Filter, which Hotel to fetch.
    */
   where: Prisma.HotelWhereUniqueInput
@@ -926,6 +1390,10 @@ export type HotelFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Omit specific fields from the Hotel
    */
   omit?: Prisma.HotelOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HotelInclude<ExtArgs> | null
   /**
    * Filter, which Hotel to fetch.
    */
@@ -975,6 +1443,10 @@ export type HotelFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.HotelOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HotelInclude<ExtArgs> | null
+  /**
    * Filter, which Hotel to fetch.
    */
   where?: Prisma.HotelWhereInput
@@ -1022,6 +1494,10 @@ export type HotelFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the Hotel
    */
   omit?: Prisma.HotelOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HotelInclude<ExtArgs> | null
   /**
    * Filter, which Hotels to fetch.
    */
@@ -1071,6 +1547,10 @@ export type HotelCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   omit?: Prisma.HotelOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HotelInclude<ExtArgs> | null
+  /**
    * The data needed to create a Hotel.
    */
   data: Prisma.XOR<Prisma.HotelCreateInput, Prisma.HotelUncheckedCreateInput>
@@ -1118,6 +1598,10 @@ export type HotelUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    * Omit specific fields from the Hotel
    */
   omit?: Prisma.HotelOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HotelInclude<ExtArgs> | null
   /**
    * The data needed to update a Hotel.
    */
@@ -1185,6 +1669,10 @@ export type HotelUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   omit?: Prisma.HotelOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HotelInclude<ExtArgs> | null
+  /**
    * The filter to search for the Hotel to update in case it exists.
    */
   where: Prisma.HotelWhereUniqueInput
@@ -1211,6 +1699,10 @@ export type HotelDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   omit?: Prisma.HotelOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HotelInclude<ExtArgs> | null
+  /**
    * Filter which Hotel to delete.
    */
   where: Prisma.HotelWhereUniqueInput
@@ -1231,6 +1723,102 @@ export type HotelDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * Hotel.roomTypes
+ */
+export type Hotel$roomTypesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RoomType
+   */
+  select?: Prisma.RoomTypeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RoomType
+   */
+  omit?: Prisma.RoomTypeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RoomTypeInclude<ExtArgs> | null
+  where?: Prisma.RoomTypeWhereInput
+  orderBy?: Prisma.RoomTypeOrderByWithRelationInput | Prisma.RoomTypeOrderByWithRelationInput[]
+  cursor?: Prisma.RoomTypeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RoomTypeScalarFieldEnum | Prisma.RoomTypeScalarFieldEnum[]
+}
+
+/**
+ * Hotel.rooms
+ */
+export type Hotel$roomsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Room
+   */
+  select?: Prisma.RoomSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Room
+   */
+  omit?: Prisma.RoomOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RoomInclude<ExtArgs> | null
+  where?: Prisma.RoomWhereInput
+  orderBy?: Prisma.RoomOrderByWithRelationInput | Prisma.RoomOrderByWithRelationInput[]
+  cursor?: Prisma.RoomWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RoomScalarFieldEnum | Prisma.RoomScalarFieldEnum[]
+}
+
+/**
+ * Hotel.bookings
+ */
+export type Hotel$bookingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Booking
+   */
+  select?: Prisma.BookingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Booking
+   */
+  omit?: Prisma.BookingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookingInclude<ExtArgs> | null
+  where?: Prisma.BookingWhereInput
+  orderBy?: Prisma.BookingOrderByWithRelationInput | Prisma.BookingOrderByWithRelationInput[]
+  cursor?: Prisma.BookingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BookingScalarFieldEnum | Prisma.BookingScalarFieldEnum[]
+}
+
+/**
+ * Hotel.roomTypeRates
+ */
+export type Hotel$roomTypeRatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RoomTypeRate
+   */
+  select?: Prisma.RoomTypeRateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RoomTypeRate
+   */
+  omit?: Prisma.RoomTypeRateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RoomTypeRateInclude<ExtArgs> | null
+  where?: Prisma.RoomTypeRateWhereInput
+  orderBy?: Prisma.RoomTypeRateOrderByWithRelationInput | Prisma.RoomTypeRateOrderByWithRelationInput[]
+  cursor?: Prisma.RoomTypeRateWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RoomTypeRateScalarFieldEnum | Prisma.RoomTypeRateScalarFieldEnum[]
+}
+
+/**
  * Hotel without action
  */
 export type HotelDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1242,4 +1830,8 @@ export type HotelDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Omit specific fields from the Hotel
    */
   omit?: Prisma.HotelOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HotelInclude<ExtArgs> | null
 }
